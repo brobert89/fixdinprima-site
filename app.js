@@ -271,6 +271,9 @@ if (window.matchMedia("(max-width: 700px)").matches) {
   painMore.addEventListener("click", () => {
     painList.classList.remove("is-collapsed");
     painMore.hidden = true;
+    const firstRevealed = painList.children[4];
+    firstRevealed.tabIndex = -1;
+    firstRevealed.focus();
   });
 }
 

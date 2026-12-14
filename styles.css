@@ -306,6 +306,7 @@ main > section > * { max-width: var(--content); margin-left: auto; margin-right:
 .mobile-total { display: none; }
 .nav-toggle { display: none; }
 .pain-more { margin-top: 24px; }
+.button[hidden] { display: none; }
 
 .hero-pills { list-style: none; margin: 28px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
 .hero-pills li { padding: 7px 14px; border: 1px solid rgba(255, 255, 255, 0.45); border-radius: 999px; font-size: 0.9375rem; font-weight: 600; color: var(--plaster); background: rgba(23, 35, 58, 0.35); }
