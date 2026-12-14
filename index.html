@@ -6,6 +6,12 @@
   <meta name="robots" content="noindex, nofollow">
   <title>Fix — renovări de apartamente cu preț fix și termen fix</title>
   <meta name="description" content="Renovăm apartamente de bloc legal, rapid și la prețul din contract. Calculează prețul final online.">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://fixrenovari.ro/">
+  <meta property="og:title" content="Fix — renovări de apartamente cu preț fix și termen fix">
+  <meta property="og:description" content="Renovăm apartamente de bloc legal, la prețul și termenul din contract. Calculează prețul final online.">
+  <meta property="og:image" content="https://fixrenovari.ro/images/hero-dupa.jpg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&display=swap" rel="stylesheet">
@@ -17,13 +23,15 @@
   <header class="site-header">
     <nav class="nav" aria-label="Principal">
       <a class="brand" href="#top" aria-label="Fix, pagina principală">fix<span class="brand-dot" aria-hidden="true"></span></a>
-      <ul class="nav-links">
+      <ul class="nav-links" id="nav-links">
         <li><a href="#probleme">De ce noi</a></li>
         <li><a href="#pachete">Pachete</a></li>
+        <li><a href="#zile">Zi cu zi</a></li>
         <li><a href="#garantii">Garanții</a></li>
         <li><a href="#proces">Cum lucrăm</a></li>
       </ul>
       <a class="button button-small" href="#calculator">Calculează prețul</a>
+      <button class="nav-toggle" type="button" id="nav-toggle" aria-expanded="false" aria-controls="nav-links" aria-label="Meniu"><span></span><span></span><span></span></button>
     </nav>
   </header>
 
@@ -36,11 +44,16 @@
       </div>
       <div class="hero-text">
         <h1 class="hero-title">Preț fix.<br>Termen fix.</h1>
-        <p class="hero-lead">Renovăm apartamente de bloc în două săptămâni. Legal, cu factură, la prețul pe care îl vezi acum și îl semnezi în contract.</p>
+        <p class="hero-lead">Renovăm apartamente de bloc în zile, nu în luni. Legal, cu factură, la prețul pe care îl vezi acum și îl semnezi în contract.</p>
         <div class="hero-actions">
           <a class="button" href="#calculator">Calculează prețul final</a>
           <a class="button button-quiet" href="#garantii">Vezi garanțiile</a>
         </div>
+        <ul class="hero-pills">
+          <li>Măsurare în 48 de ore</li>
+          <li data-hero="pill-days"></li>
+          <li>Garanție 3 ani</li>
+        </ul>
       </div>
       <div class="laser" aria-hidden="true"><span class="laser-beam"></span></div>
       <dl class="hero-receipt" aria-label="Exemplu de preț final">
@@ -71,7 +84,7 @@
         </li>
         <li class="pain">
           <p class="pain-heard">„Fără factură iese mai ieftin.”</p>
-          <p class="pain-fix"><strong>Factură pentru tot, la un preț apropiat de cel fără.</strong> Poți lua credit de renovare și ai o garanție pe care o poți cere.</p>
+          <p class="pain-fix"><strong>Factură pentru tot.</strong> Prețul din calculator include deja TVA. Cu factură ai o garanție pe care o poți cere.</p>
         </li>
         <li class="pain">
           <p class="pain-heard">„Nu mai răspunde la telefon.”</p>
@@ -86,48 +99,7 @@
           <p class="pain-fix"><strong>Protejăm scara și liftul.</strong> Predăm apartamentul curat, gata de locuit.</p>
         </li>
       </ol>
-    </section>
-
-    <section class="before-after" id="inainte-dupa" aria-labelledby="before-after-title">
-      <div class="section-intro">
-        <h2 id="before-after-title">Din bloc vechi, în casă curată.</h2>
-        <p>Trage de linia roșie ca să vezi diferența.</p>
-      </div>
-      <div class="compare-grid">
-        <figure class="compare">
-          <div class="compare-frame">
-            <img src="images/living-dupa.jpg" alt="Același living, cu pereți albi, parchet deschis și ușă nouă" width="1400" height="1021" loading="lazy">
-            <img class="compare-before" src="images/living-inainte.jpg" alt="Living vechi, cu pereți crăpați și parchet uzat" width="1400" height="1021" loading="lazy">
-            <span class="compare-line" aria-hidden="true"></span>
-            <span class="compare-tag compare-tag-before" aria-hidden="true">Înainte</span>
-            <span class="compare-tag compare-tag-after" aria-hidden="true">După</span>
-            <input class="compare-range" type="range" min="0" max="100" value="50" aria-label="Living: mută linia între înainte și după">
-          </div>
-          <figcaption>Living</figcaption>
-        </figure>
-        <figure class="compare">
-          <div class="compare-frame">
-            <img src="images/baie-dupa.jpg" alt="Aceeași baie, cu duș, obiecte sanitare noi și pereți albi" width="1400" height="1021" loading="lazy">
-            <img class="compare-before" src="images/baie-inainte.jpg" alt="Baie veche, cu faianță albastră spartă și cadă pătată" width="1400" height="1021" loading="lazy">
-            <span class="compare-line" aria-hidden="true"></span>
-            <span class="compare-tag compare-tag-before" aria-hidden="true">Înainte</span>
-            <span class="compare-tag compare-tag-after" aria-hidden="true">După</span>
-            <input class="compare-range" type="range" min="0" max="100" value="50" aria-label="Baie: mută linia între înainte și după">
-          </div>
-          <figcaption>Baie</figcaption>
-        </figure>
-        <figure class="compare">
-          <div class="compare-frame">
-            <img src="images/bucatarie-dupa.jpg" alt="Aceeași bucătărie, goală, cu pereți albi și pardoseală nouă" width="1400" height="1021" loading="lazy">
-            <img class="compare-before" src="images/bucatarie-inainte.jpg" alt="Bucătărie veche, cu pereți în ulei și linoleum" width="1400" height="1021" loading="lazy">
-            <span class="compare-line" aria-hidden="true"></span>
-            <span class="compare-tag compare-tag-before" aria-hidden="true">Înainte</span>
-            <span class="compare-tag compare-tag-after" aria-hidden="true">După</span>
-            <input class="compare-range" type="range" min="0" max="100" value="50" aria-label="Bucătărie: mută linia între înainte și după">
-          </div>
-          <figcaption>Bucătărie</figcaption>
-        </figure>
-      </div>
+      <button class="button button-quiet pain-more" type="button" id="pain-more" hidden>Vezi toate cele 7</button>
     </section>
 
     <section class="packages" id="pachete" aria-labelledby="packages-title">
@@ -164,6 +136,26 @@
           </ul>
           <button class="button" type="button" data-preset="complet">Configurează Complet</button>
         </article>
+      </div>
+      <div class="package-compare-wrap">
+        <table class="package-compare">
+          <caption>Ce intră în fiecare pachet</caption>
+          <thead><tr><th scope="col">Lucrare</th><th scope="col">Esențial</th><th scope="col">Complet</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Pereți și tavane reparate și vopsite</th><td><span class="tick" role="img" aria-label="inclus">✓</span></td><td><span class="tick" role="img" aria-label="inclus">✓</span></td></tr>
+            <tr><th scope="row">Glet complet pe toți pereții</th><td><span class="dash" role="img" aria-label="nu intră">—</span></td><td><span class="tick" role="img" aria-label="inclus">✓</span></td></tr>
+            <tr><th scope="row">Pardoseală SPC</th><td><span class="tick" role="img" aria-label="inclus">✓</span></td><td><span class="tick" role="img" aria-label="inclus">✓</span></td></tr>
+            <tr><th scope="row">Șapă nouă, gresie în bucătărie și hol</th><td><span class="dash" role="img" aria-label="nu intră">—</span></td><td><span class="tick" role="img" aria-label="inclus">✓</span></td></tr>
+            <tr><th scope="row">Obiecte sanitare și baterii noi</th><td><span class="tick" role="img" aria-label="inclus">✓</span></td><td><span class="tick" role="img" aria-label="inclus">✓</span></td></tr>
+            <tr><th scope="row">Faianță în baie</th><td>la duș</td><td>integral</td></tr>
+            <tr><th scope="row">Țevi noi și hidroizolație în baie</th><td><span class="dash" role="img" aria-label="nu intră">—</span></td><td><span class="tick" role="img" aria-label="inclus">✓</span></td></tr>
+            <tr><th scope="row">Prize, întrerupătoare și tablou noi</th><td><span class="tick" role="img" aria-label="inclus">✓</span></td><td><span class="tick" role="img" aria-label="inclus">✓</span></td></tr>
+            <tr><th scope="row">Fire electrice noi din cupru</th><td><span class="dash" role="img" aria-label="nu intră">—</span></td><td><span class="tick" role="img" aria-label="inclus">✓</span></td></tr>
+            <tr><th scope="row">Țevi și scurgeri noi în bucătărie</th><td><span class="dash" role="img" aria-label="nu intră">—</span></td><td><span class="tick" role="img" aria-label="inclus">✓</span></td></tr>
+            <tr><th scope="row">Uși interioare noi</th><td><span class="tick" role="img" aria-label="inclus">✓</span></td><td><span class="tick" role="img" aria-label="inclus">✓</span></td></tr>
+            <tr><th scope="row">Șef de proiect, curățenie, garanție 3 ani</th><td><span class="tick" role="img" aria-label="inclus">✓</span></td><td><span class="tick" role="img" aria-label="inclus">✓</span></td></tr>
+          </tbody>
+        </table>
       </div>
     </section>
 
@@ -331,6 +323,66 @@
       </div>
     </section>
 
+    <section class="timeline" id="zile" aria-labelledby="timeline-title">
+      <div class="section-intro">
+        <h2 id="timeline-title">Opt zile, una câte una.</h2>
+        <p>Așa arată pachetul Esențial la un apartament de 2 camere, 52 m². Fiecare echipă intră când îi vine rândul. Programul tău exact intră în contract.</p>
+      </div>
+      <ol class="day-list">
+        <li><span class="day-number">Ziua 1</span><h3>Protecții și desfaceri</h3><p>Protejăm scara și liftul. Scoatem ușile și obiectele vechi. Molozul pleacă în aceeași zi.</p></li>
+        <li><span class="day-number">Ziua 2</span><h3>Electrice</h3><p>Tablou nou cu siguranțe diferențiale. Prize și întrerupătoare noi.</p></li>
+        <li><span class="day-number">Ziua 3</span><h3>Baie, plăci</h3><p>Faianță în zona de duș și gresie pe jos.</p></li>
+        <li><span class="day-number">Ziua 4</span><h3>Baie, obiecte</h3><p>Obiecte sanitare și baterii noi. În camere reparăm pereții.</p></li>
+        <li><span class="day-number">Ziua 5</span><h3>Vopsea, primul strat</h3><p>Amorsă și primul strat de lavabilă pe pereți și tavane.</p></li>
+        <li><span class="day-number">Ziua 6</span><h3>Vopsea, al doilea strat</h3><p>Al doilea strat și retușuri, după uscare.</p></li>
+        <li><span class="day-number">Ziua 7</span><h3>Pardoseală</h3><p>SPC în tot apartamentul, cu plinte.</p></li>
+        <li><span class="day-number">Ziua 8</span><h3>Uși, curățenie, chei</h3><p>Montăm ușile, facem curat și verificăm totul împreună cu tine.</p></li>
+      </ol>
+      <p class="timeline-note">Pachetul Complet urmează aceeași ordine, cu șapă, glet și instalații noi. <span data-package="complet-days-note"></span></p>
+    </section>
+
+    <section class="before-after" id="inainte-dupa" aria-labelledby="before-after-title">
+      <div class="section-intro">
+        <h2 id="before-after-title">Din bloc vechi, în casă curată.</h2>
+        <p>Trage de linia roșie ca să vezi diferența.</p>
+      </div>
+      <div class="compare-grid">
+        <figure class="compare">
+          <div class="compare-frame">
+            <img src="images/living-dupa.jpg" alt="Același living, cu pereți albi, parchet deschis și ușă nouă" width="1400" height="1021" loading="lazy">
+            <img class="compare-before" src="images/living-inainte.jpg" alt="Living vechi, cu pereți crăpați și parchet uzat" width="1400" height="1021" loading="lazy">
+            <span class="compare-line" aria-hidden="true"></span>
+            <span class="compare-tag compare-tag-before" aria-hidden="true">Înainte</span>
+            <span class="compare-tag compare-tag-after" aria-hidden="true">După</span>
+            <input class="compare-range" type="range" min="0" max="100" value="50" aria-label="Living: mută linia între înainte și după">
+          </div>
+          <figcaption>Living</figcaption>
+        </figure>
+        <figure class="compare">
+          <div class="compare-frame">
+            <img src="images/baie-dupa.jpg" alt="Aceeași baie, cu duș, obiecte sanitare noi și pereți albi" width="1400" height="1021" loading="lazy">
+            <img class="compare-before" src="images/baie-inainte.jpg" alt="Baie veche, cu faianță albastră spartă și cadă pătată" width="1400" height="1021" loading="lazy">
+            <span class="compare-line" aria-hidden="true"></span>
+            <span class="compare-tag compare-tag-before" aria-hidden="true">Înainte</span>
+            <span class="compare-tag compare-tag-after" aria-hidden="true">După</span>
+            <input class="compare-range" type="range" min="0" max="100" value="50" aria-label="Baie: mută linia între înainte și după">
+          </div>
+          <figcaption>Baie</figcaption>
+        </figure>
+        <figure class="compare">
+          <div class="compare-frame">
+            <img src="images/bucatarie-dupa.jpg" alt="Aceeași bucătărie, goală, cu pereți albi și pardoseală nouă" width="1400" height="1021" loading="lazy">
+            <img class="compare-before" src="images/bucatarie-inainte.jpg" alt="Bucătărie veche, cu pereți în ulei și linoleum" width="1400" height="1021" loading="lazy">
+            <span class="compare-line" aria-hidden="true"></span>
+            <span class="compare-tag compare-tag-before" aria-hidden="true">Înainte</span>
+            <span class="compare-tag compare-tag-after" aria-hidden="true">După</span>
+            <input class="compare-range" type="range" min="0" max="100" value="50" aria-label="Bucătărie: mută linia între înainte și după">
+          </div>
+          <figcaption>Bucătărie</figcaption>
+        </figure>
+      </div>
+    </section>
+
     <section class="guarantees" id="garantii" aria-labelledby="guarantees-title">
       <div class="section-intro">
         <h2 id="guarantees-title">Promisiuni scrise în contract.</h2>
@@ -342,7 +394,7 @@
         <div class="guarantee"><dt>3 ani</dt><dd><strong>Garanție pe lucrare.</strong> Fisuri, plăci desprinse, prize care nu merg: venim și reparăm gratuit.</dd></div>
         <div class="guarantee"><dt>48 de ore</dt><dd><strong>Până la măsurare.</strong> Venim, măsurăm și confirmăm prețul din calculator, fără cost.</dd></div>
         <div class="guarantee"><dt>Vineri</dt><dd><strong>Raport foto.</strong> În fiecare săptămână primești poze și ce urmează, fără să suni.</dd></div>
-        <div class="guarantee"><dt>4 tranșe</dt><dd><strong>Plătești pe măsură ce vezi.</strong> Ultima tranșă, doar după ce primești cheile și ești mulțumit.</dd></div>
+        <div class="guarantee"><dt>4 tranșe</dt><dd><strong>Plătești pe măsură ce vezi.</strong> 30% la semnare, 30% la jumătatea lucrării, 30% la predare. Ultimii 10%, la 30 de zile după ce primești cheile.</dd></div>
       </dl>
     </section>
 
@@ -355,7 +407,7 @@
         <li><h3>Măsurăm</h3><p>În 48 de ore, gratuit. Confirmăm suprafața și starea instalațiilor.</p></li>
         <li><h3>Semnezi</h3><p>Prețul și termenul din calculator intră în contract. Plătești prima tranșă.</p></li>
         <li><h3>Lucrăm</h3><p>Aceeași echipă, zi de zi. Raport foto în fiecare vineri.</p></li>
-        <li><h3>Primești cheile</h3><p>Curat, verificat împreună cu tine. Abia apoi plătești ultima tranșă.</p></li>
+        <li><h3>Primești cheile</h3><p>Curat, verificat împreună cu tine. Ultimii 10% îi plătești după 30 de zile.</p></li>
       </ol>
     </section>
 
@@ -363,14 +415,16 @@
       <div class="people-inner">
         <h2 id="people-title">Plătim meseriașii bine. De asta rămân.</h2>
         <p>Toți oamenii noștri au contract de muncă și salariu peste media din construcții, plus bonus pentru fiecare lucrare predată la termen. Pentru tine asta înseamnă oameni care nu dispar la jumătatea șantierului și care țin la reputația lor.</p>
-        <p>Lucrăm ca o linie de montaj: demolare, electrice, sanitare, faianță, vopsea, pardoseli. Fiecare echipă vine exact când îi vine rândul, cu sculele potrivite. Așa terminăm în două săptămâni ce alții fac în două luni.</p>
+        <p>Lucrăm ca o linie de montaj: demolare, electrice, sanitare, faianță, vopsea, pardoseli. Fiecare echipă vine exact când îi vine rândul, cu sculele potrivite. Așa putem scrie termenul în contract și îl putem ține.</p>
       </div>
     </section>
 
     <section class="faq" aria-labelledby="faq-title">
       <h2 id="faq-title">Întrebări pe care le auzim des</h2>
       <details><summary>Prețul chiar e final?</summary><p>Da. Îl verificăm o singură dată, la măsurare. Dacă suprafața din act diferă de cea reală, recalculăm cu aceleași prețuri pe metru, în fața ta. Orice altă problemă găsită în lucrările din contract e pe banii noștri.</p></details>
-      <details><summary>De ce sunteți mai ieftini decât alte firme cu factură?</summary><p>Pentru că lucrăm pe pachete standard, cu echipe specializate care trec una după alta. Mai puține zile pe șantier înseamnă manoperă mai mică, fără să plătim oamenii mai prost.</p></details>
+      <details><summary>Cum puteți promite un termen fix?</summary><p>Lucrăm pe pachete standard, cu echipe specializate care intră una după alta, și comandăm materialele înainte de prima zi. Termenul intră în contract. Dacă îl depășim, îți plătim 0,5% din manoperă pentru fiecare zi lucrătoare.</p></details>
+      <details><summary>Ce trebuie să pregătesc eu?</summary><p>Apartamentul gol, acces zilnic pentru echipă, anunțul la asociația de proprietari pentru lift și container și materialele alese înainte de prima zi. Dacă una dintre ele lipsește, termenul se mută cu zilele pierdute și îți spunem asta dinainte.</p></details>
+      <details><summary>Ce nu acoperă garanția de 3 ani?</summary><p>Uzura normală, loviturile și zgârieturile, inundațiile venite de la vecini sau din instalația blocului și lucrările modificate ulterior de altcineva. Pentru materiale și obiecte se aplică garanția producătorului.</p></details>
       <details><summary>Cine cumpără materialele?</summary><p>Le comandăm noi de la furnizorul partener, la prețul nostru de firmă, și le livrăm la timp. Prețul lor e deja în total.</p></details>
       <details><summary>Pot plăti în rate?</summary><p>Da. Cu factura noastră poți lua un credit de nevoi personale sau de renovare de la banca ta. Te ajutăm cu actele.</p></details>
       <details><summary>Lucrați și în afara Bucureștiului?</summary><p>Momentan în București și Ilfov. Lasă-ne adresa la programare și te anunțăm când ajungem și în orașul tău.</p></details>
@@ -389,10 +443,13 @@
     <p class="footer-small"><a href="confidentialitate.html">Politica de confidențialitate</a></p>
   </footer>
 
-  <a class="mobile-total" id="mobile-total" href="#receipt-title" hidden>
-    <span>Total cu TVA</span>
-    <strong id="mobile-total-value"></strong>
-  </a>
+  <div class="mobile-total" id="mobile-total" hidden>
+    <a href="#receipt-title">
+      <span>Total cu TVA</span>
+      <strong id="mobile-total-value"></strong>
+    </a>
+    <button class="button button-small" type="button" id="mobile-lock">Programează</button>
+  </div>
 
   <dialog class="lock-dialog" id="lock-dialog" aria-labelledby="lock-title">
     <form method="dialog" class="lock-form" id="lock-form">
@@ -412,6 +469,18 @@
         <button class="button" type="submit" id="lock-submit">Programează măsurarea</button>
       </div>
     </form>
+    <div class="lock-done" id="lock-done" tabindex="-1" hidden>
+      <span class="lock-done-mark" aria-hidden="true">✓</span>
+      <h2>Am primit cererea ta</h2>
+      <p>Mulțumim. Suntem la început și momentan nu putem prelua lucrări noi. Te-am trecut pe lista de așteptare.</p>
+      <h3>Ce urmează</h3>
+      <ol>
+        <li>Nu trebuie să faci nimic.</li>
+        <li>Te sunăm imediat ce putem începe lucrări noi.</li>
+        <li>Dacă te răzgândești, ne spui și îți ștergem datele.</li>
+      </ol>
+      <button class="button button-wide" type="button" id="lock-done-close">Închide</button>
+    </div>
   </dialog>
 
   <script type="module" src="app.js"></script>

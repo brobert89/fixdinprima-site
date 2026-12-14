@@ -144,6 +144,8 @@ function renderStaticPrices() {
   document.querySelector('[data-package="esential-days"]').textContent = `Gata în ${days(essential.workingDays)}`;
   document.querySelector('[data-package="complet-total"]').textContent = lei(complete.total);
   document.querySelector('[data-package="complet-days"]').textContent = `Gata în ${days(complete.workingDays)}`;
+  document.querySelector('[data-package="complet-days-note"]').textContent = `La 52 m² e gata în ${days(complete.workingDays)}.`;
+  document.querySelector('[data-hero="pill-days"]').textContent = `Esențial gata în ${days(essential.workingDays)}`;
 }
 
 function setArea(value) {
@@ -200,14 +202,20 @@ const dialog = document.getElementById("lock-dialog");
 const lockForm = document.getElementById("lock-form");
 const lockStatus = document.getElementById("lock-status");
 const lockSubmit = document.getElementById("lock-submit");
+const lockDone = document.getElementById("lock-done");
 
 document.getElementById("lock-price").addEventListener("click", () => {
   const quote = computeQuote(readState());
   document.getElementById("lock-summary").textContent =
     `${numberFormat.format(quote.state.area)} m², ${lei(quote.total)} cu TVA, predare în ${days(quote.workingDays)}. Te sunăm ca să stabilim ziua măsurării.`;
   lockStatus.textContent = "";
+  lockForm.hidden = false;
+  lockDone.hidden = true;
   dialog.showModal();
 });
+
+document.getElementById("mobile-lock").addEventListener("click", () => document.getElementById("lock-price").click());
+document.getElementById("lock-done-close").addEventListener("click", () => dialog.close());
 
 document.getElementById("lock-cancel").addEventListener("click", () => dialog.close());
 
@@ -235,14 +243,35 @@ lockForm.addEventListener("submit", async (event) => {
   lockSubmit.disabled = false;
   if (sent) {
     lockForm.reset();
-    lockStatus.textContent = "Am primit cererea ta, mulțumim. Suntem la început și momentan nu putem prelua lucrări noi. Te-am trecut pe lista de așteptare și te sunăm imediat ce putem începe.";
+    lockForm.hidden = true;
+    lockDone.hidden = false;
+    lockDone.focus();
   } else {
     lockStatus.textContent = "Cererea nu a plecat. Verifică internetul și încearcă din nou.";
   }
 });
 
+const navToggle = document.getElementById("nav-toggle");
+const navLinks = document.getElementById("nav-links");
+function setMenu(open) {
+  navLinks.classList.toggle("is-open", open);
+  navToggle.setAttribute("aria-expanded", String(open));
+}
+navToggle.addEventListener("click", () => setMenu(navToggle.getAttribute("aria-expanded") !== "true"));
+navLinks.addEventListener("click", (event) => {
+  if (event.target.closest("a")) setMenu(false);
+});
+
 if (window.matchMedia("(max-width: 700px)").matches) {
   document.querySelector(".receipt-breakdown").removeAttribute("open");
+  const painList = document.querySelector(".pain-list");
+  const painMore = document.getElementById("pain-more");
+  painList.classList.add("is-collapsed");
+  painMore.hidden = false;
+  painMore.addEventListener("click", () => {
+    painList.classList.remove("is-collapsed");
+    painMore.hidden = true;
+  });
 }
 
 const mobileTotal = document.getElementById("mobile-total");
