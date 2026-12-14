@@ -330,6 +330,9 @@ main > section > * { max-width: var(--content); margin-left: auto; margin-right:
 .day-list li:last-child .day-number { color: var(--laser); }
 .day-list h3 { font-size: 1.25rem; letter-spacing: -0.02em; }
 .day-list p { margin-top: 8px; font-size: 0.9375rem; color: var(--ink-soft); }
+.detail-strip { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; margin-bottom: 48px; }
+.detail-strip img, .people-photo { display: block; width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; border-radius: var(--radius-large); }
+.people-layout { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr); gap: clamp(32px, 5vw, 72px); align-items: center; }
 .timeline-note { margin-top: 40px; color: var(--ink-soft); }
 
 .lock-done { padding: 32px; }
@@ -370,6 +373,8 @@ main > section > * { max-width: var(--content); margin-left: auto; margin-right:
   .nav-links li:last-child a { border-bottom: 0; }
   .pain-list.is-collapsed .pain:nth-child(n+5) { display: none; }
   .day-list { grid-template-columns: 1fr; gap: 24px; }
+  .detail-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin-bottom: 32px; }
+  .people-layout { grid-template-columns: 1fr; }
   .package-compare { font-size: 0.9375rem; }
   .package-compare th, .package-compare td { padding: 12px 6px; }
   .package-compare td, .package-compare thead th:not(:first-child) { width: 24%; }
