@@ -168,100 +168,116 @@
       <div class="configurator-layout">
         <form class="controls" id="quote-form" novalidate>
           <fieldset class="control-group">
-            <legend>Apartamentul</legend>
-            <div class="field">
-              <label for="area">Suprafață utilă</label>
-              <div class="area-input">
-                <input type="range" id="area-range" min="25" max="150" step="1" value="52" aria-label="Suprafață utilă, glisor">
-                <span class="number-input"><input type="number" id="area" name="area" min="25" max="150" step="1" value="52" inputmode="numeric"><span>m²</span></span>
-              </div>
-              <p class="field-hint">O găsești în actul apartamentului. O verificăm gratuit la măsurare.</p>
-            </div>
-            <div class="field-row">
-              <div class="field">
-                <span class="field-label" id="rooms-label">Camere</span>
-                <div class="stepper" role="group" aria-labelledby="rooms-label">
-                  <button type="button" data-step="rooms" data-delta="-1" aria-label="Mai puține camere">−</button>
-                  <output id="rooms" name="rooms">2</output>
-                  <button type="button" data-step="rooms" data-delta="1" aria-label="Mai multe camere">+</button>
-                </div>
-              </div>
-              <div class="field">
-                <span class="field-label" id="baths-label">Băi</span>
-                <div class="stepper" role="group" aria-labelledby="baths-label">
-                  <button type="button" data-step="baths" data-delta="-1" aria-label="Mai puține băi">−</button>
-                  <output id="baths" name="baths">1</output>
-                  <button type="button" data-step="baths" data-delta="1" aria-label="Mai multe băi">+</button>
-                </div>
+            <legend>Pachet</legend>
+            <div class="control-body">
+              <div class="segmented" role="radiogroup" aria-label="Pachet">
+                <label><input type="radio" name="preset" value="esential" checked><span>Esențial</span></label>
+                <label><input type="radio" name="preset" value="complet"><span>Complet</span></label>
+                <label><input type="radio" name="preset" value="custom"><span>Personalizat</span></label>
               </div>
             </div>
           </fieldset>
 
           <fieldset class="control-group">
-            <legend>Pornește de la un pachet</legend>
-            <div class="segmented" role="radiogroup" aria-label="Pachet">
-              <label><input type="radio" name="preset" value="esential" checked><span>Esențial</span></label>
-              <label><input type="radio" name="preset" value="complet"><span>Complet</span></label>
-              <label><input type="radio" name="preset" value="custom"><span>Personalizat</span></label>
+            <legend>Apartamentul</legend>
+            <div class="control-body apartment-fields">
+              <div class="field">
+                <label for="area">Suprafață utilă</label>
+                <div class="area-input">
+                  <input type="range" id="area-range" min="25" max="150" step="1" value="52" aria-label="Suprafață utilă, glisor">
+                  <span class="number-input"><input type="number" id="area" name="area" min="25" max="150" step="1" value="52" inputmode="numeric"><span>m²</span></span>
+                </div>
+                <p class="field-hint">O găsești în actul apartamentului. O verificăm gratuit la măsurare.</p>
+              </div>
+              <div class="field-row">
+                <div class="field">
+                  <span class="field-label" id="rooms-label">Camere</span>
+                  <div class="stepper" role="group" aria-labelledby="rooms-label">
+                    <button type="button" data-step="rooms" data-delta="-1" aria-label="Mai puține camere">−</button>
+                    <output id="rooms" name="rooms">2</output>
+                    <button type="button" data-step="rooms" data-delta="1" aria-label="Mai multe camere">+</button>
+                  </div>
+                </div>
+                <div class="field">
+                  <span class="field-label" id="baths-label">Băi</span>
+                  <div class="stepper" role="group" aria-labelledby="baths-label">
+                    <button type="button" data-step="baths" data-delta="-1" aria-label="Mai puține băi">−</button>
+                    <output id="baths" name="baths">1</output>
+                    <button type="button" data-step="baths" data-delta="1" aria-label="Mai multe băi">+</button>
+                  </div>
+                </div>
+              </div>
             </div>
           </fieldset>
 
           <fieldset class="control-group">
             <legend>Pereți și tavane</legend>
-            <div class="choices">
-              <label class="choice"><input type="radio" name="walls" value="none"><span><b>Nu</b></span></label>
-              <label class="choice"><input type="radio" name="walls" value="vopsea" checked><span><b>Vopsea</b><small>Reparații locale și două straturi</small></span></label>
-              <label class="choice"><input type="radio" name="walls" value="glet"><span><b>Glet complet</b><small>Pereți drepți, apoi vopsea</small></span></label>
+            <div class="control-body">
+              <div class="choices">
+                <label class="choice"><input type="radio" name="walls" value="none"><span><b>Nu</b></span></label>
+                <label class="choice"><input type="radio" name="walls" value="vopsea" checked><span><b>Vopsea</b><small>Reparații locale și două straturi</small></span></label>
+                <label class="choice"><input type="radio" name="walls" value="glet"><span><b>Glet complet</b><small>Pereți drepți, apoi vopsea</small></span></label>
+              </div>
             </div>
           </fieldset>
 
           <fieldset class="control-group">
             <legend>Pardoseli</legend>
-            <div class="choices">
-              <label class="choice"><input type="radio" name="floors" value="none"><span><b>Nu</b></span></label>
-              <label class="choice"><input type="radio" name="floors" value="spc" checked><span><b>SPC peste tot</b><small>Fără șapă, rezistent la apă</small></span></label>
-              <label class="choice"><input type="radio" name="floors" value="complet"><span><b>Șapă nouă</b><small>SPC în camere, gresie în bucătărie</small></span></label>
+            <div class="control-body">
+              <div class="choices">
+                <label class="choice"><input type="radio" name="floors" value="none"><span><b>Nu</b></span></label>
+                <label class="choice"><input type="radio" name="floors" value="spc" checked><span><b>SPC peste tot</b><small>Fără șapă, rezistent la apă</small></span></label>
+                <label class="choice"><input type="radio" name="floors" value="complet"><span><b>Șapă nouă</b><small>SPC în camere, gresie în bucătărie</small></span></label>
+              </div>
             </div>
           </fieldset>
 
           <fieldset class="control-group">
             <legend>Baie</legend>
-            <div class="choices">
-              <label class="choice"><input type="radio" name="bath" value="none"><span><b>Nu</b></span></label>
-              <label class="choice"><input type="radio" name="bath" value="esential" checked><span><b>Obiecte noi</b><small>Faianță la duș, gresie</small></span></label>
-              <label class="choice"><input type="radio" name="bath" value="complet"><span><b>Refacere integrală</b><small>Țevi, hidroizolație, faianță</small></span></label>
+            <div class="control-body">
+              <div class="choices">
+                <label class="choice"><input type="radio" name="bath" value="none"><span><b>Nu</b></span></label>
+                <label class="choice"><input type="radio" name="bath" value="esential" checked><span><b>Obiecte noi</b><small>Faianță la duș, gresie</small></span></label>
+                <label class="choice"><input type="radio" name="bath" value="complet"><span><b>Refacere integrală</b><small>Țevi, hidroizolație, faianță</small></span></label>
+              </div>
             </div>
           </fieldset>
 
           <fieldset class="control-group">
             <legend>Electrice</legend>
-            <div class="choices">
-              <label class="choice"><input type="radio" name="electric" value="none"><span><b>Nu</b></span></label>
-              <label class="choice"><input type="radio" name="electric" value="aparataj" checked><span><b>Aparataj și tablou</b><small>Dacă firele sunt deja din cupru</small></span></label>
-              <label class="choice"><input type="radio" name="electric" value="nou"><span><b>Instalație nouă</b><small>Cupru, circuite separate</small></span></label>
+            <div class="control-body">
+              <div class="choices">
+                <label class="choice"><input type="radio" name="electric" value="none"><span><b>Nu</b></span></label>
+                <label class="choice"><input type="radio" name="electric" value="aparataj" checked><span><b>Aparataj și tablou</b><small>Dacă firele sunt deja din cupru</small></span></label>
+                <label class="choice"><input type="radio" name="electric" value="nou"><span><b>Instalație nouă</b><small>Cupru, circuite separate</small></span></label>
+              </div>
             </div>
           </fieldset>
 
           <fieldset class="control-group">
             <legend>Altele</legend>
-            <label class="toggle"><input type="checkbox" name="kitchenPipes"><span>Țevi și scurgeri noi în bucătărie</span></label>
-            <div class="field">
-              <span class="field-label" id="doors-label">Uși interioare noi</span>
-              <div class="stepper" role="group" aria-labelledby="doors-label">
-                <button type="button" data-step="doors" data-delta="-1" aria-label="Mai puține uși">−</button>
-                <output id="doors" name="doors">4</output>
-                <button type="button" data-step="doors" data-delta="1" aria-label="Mai multe uși">+</button>
+            <div class="control-body extras-fields">
+              <label class="toggle"><input type="checkbox" name="kitchenPipes"><span>Țevi și scurgeri noi în bucătărie</span></label>
+              <div class="field">
+                <span class="field-label" id="doors-label">Uși interioare noi</span>
+                <div class="stepper" role="group" aria-labelledby="doors-label">
+                  <button type="button" data-step="doors" data-delta="-1" aria-label="Mai puține uși">−</button>
+                  <output id="doors" name="doors">4</output>
+                  <button type="button" data-step="doors" data-delta="1" aria-label="Mai multe uși">+</button>
+                </div>
               </div>
             </div>
           </fieldset>
 
           <fieldset class="control-group">
             <legend>Materiale</legend>
-            <div class="segmented" role="radiogroup" aria-label="Nivel materiale">
-              <label><input type="radio" name="tier" value="standard" checked><span>Standard</span></label>
-              <label><input type="radio" name="tier" value="plus"><span>Plus</span></label>
+            <div class="control-body">
+              <div class="segmented" role="radiogroup" aria-label="Nivel materiale">
+                <label><input type="radio" name="tier" value="standard" checked><span>Standard</span></label>
+                <label><input type="radio" name="tier" value="plus"><span>Plus</span></label>
+              </div>
+              <p class="field-hint">Plus înseamnă branduri mai bune și mai multe modele de ales. Manopera rămâne aceeași.</p>
             </div>
-            <p class="field-hint">Plus înseamnă branduri mai bune și mai multe modele de ales. Manopera rămâne aceeași.</p>
           </fieldset>
         </form>
 
