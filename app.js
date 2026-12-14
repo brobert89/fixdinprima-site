@@ -227,7 +227,7 @@ lockForm.addEventListener("submit", async (event) => {
       locality: lockForm.elements.locality.value.trim(),
     },
     quote: computeQuote(readState()),
-    consentDate: new Date().toISOString().slice(0, 10),
+    consentDate: new Date().toLocaleDateString("sv-SE", { timeZone: "Europe/Bucharest" }),
   });
   lockSubmit.disabled = true;
   lockStatus.textContent = "Se trimite…";

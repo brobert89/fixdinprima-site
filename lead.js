@@ -1,5 +1,6 @@
 export const LEAD_ENDPOINT = "https://api.web3forms.com/submit";
 export const LEAD_ACCESS_KEY = "";
+export const LEAD_TIMEOUT_MILLISECONDS = 15000;
 
 const numberFormat = new Intl.NumberFormat("ro-RO");
 
@@ -17,7 +18,7 @@ export function buildLeadPayload({ accessKey, contact, quote, consentDate }) {
     Nume: contact.name,
     Telefon: contact.phone,
     Localitate: contact.locality,
-    Apartament: `${state.area} m², ${state.rooms} camere, ${state.baths} băi, ${state.doors} uși`,
+    Apartament: `${state.area} m², ${state.rooms} camere, ${state.baths === 1 ? "1 baie" : `${state.baths} băi`}, ${state.doors} uși`,
     Materiale: state.tier === "plus" ? "Plus" : "Standard",
     "Total cu TVA": lei(quote.total),
     "Din care manoperă": lei(quote.labor),
@@ -32,6 +33,7 @@ export async function sendLead(payload, fetchImplementation = fetch) {
     method: "POST",
     headers: { "Content-Type": "application/json", Accept: "application/json" },
     body: JSON.stringify(payload),
+    signal: AbortSignal.timeout(LEAD_TIMEOUT_MILLISECONDS),
   });
   const result = await response.json().catch(() => ({}));
   return response.ok && result.success === true;

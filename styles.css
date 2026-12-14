@@ -289,7 +289,7 @@ main > section > * { max-width: var(--content); margin-left: auto; margin-right:
 .lock-summary { margin: 6px 0 14px; color: var(--ink-soft); }
 .lock-form label { font-weight: 600; font-size: 0.9375rem; margin-top: 8px; }
 .lock-form input { font: inherit; padding: 12px 14px; border: 1.5px solid var(--line); border-radius: var(--radius-small); color: var(--ink); }
-.lock-form input:focus { outline: none; border-color: var(--ink); }
+.lock-form input:not([type="checkbox"]):focus { outline: none; border-color: var(--ink); }
 .lock-status { min-height: 1.5em; font-size: 0.875rem; color: var(--ink-soft); margin-top: 6px; }
 .lock-actions { display: flex; justify-content: flex-end; gap: 10px; margin-top: 8px; }
 .lock-honey { position: absolute; left: -9999px; }

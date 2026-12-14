@@ -12,7 +12,7 @@ test("the lead payload carries the contact, the quote and the consent", () => {
   assert.equal(payload.Nume, "Ana");
   assert.equal(payload.Telefon, "0700000000");
   assert.equal(payload.Localitate, "Titan");
-  assert.equal(payload.Apartament, "52 m², 2 camere, 1 băi, 4 uși");
+  assert.equal(payload.Apartament, "52 m², 2 camere, 1 baie, 4 uși");
   assert.equal(payload["Total cu TVA"], "44.310 lei");
   assert.equal(payload["Din care manoperă"], "26.360 lei");
   assert.equal(payload.Predare, "8 zile lucrătoare");
