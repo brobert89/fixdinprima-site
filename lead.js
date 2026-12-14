@@ -1,5 +1,4 @@
-export const LEAD_ENDPOINT = "https://api.web3forms.com/submit";
-export const LEAD_ACCESS_KEY = "";
+export const LEAD_ENDPOINT = `https://formsubmit.co/ajax/${["robert.bogdanovici", "icloud.com"].join("@")}`;
 export const LEAD_TIMEOUT_MILLISECONDS = 15000;
 
 const numberFormat = new Intl.NumberFormat("ro-RO");
@@ -8,13 +7,13 @@ function lei(value) {
   return `${numberFormat.format(value)} lei`;
 }
 
-export function buildLeadPayload({ accessKey, contact, quote, consentDate }) {
+export function buildLeadPayload({ contact, quote, consentDate }) {
   const { state } = quote;
   const works = quote.lines.map((line) => `${line.label} (${line.detail}): ${lei(line.total)}`).join("\n");
   return {
-    access_key: accessKey,
-    subject: `Cerere de măsurare: ${contact.name}, ${contact.locality}, ${lei(quote.total)}`,
-    from_name: "Site fixrenovari.ro",
+    _subject: `Cerere de măsurare: ${contact.name}, ${contact.locality}, ${lei(quote.total)}`,
+    _template: "table",
+    _captcha: "false",
     Nume: contact.name,
     Telefon: contact.phone,
     Localitate: contact.locality,
@@ -36,5 +35,5 @@ export async function sendLead(payload, fetchImplementation = fetch) {
     signal: AbortSignal.timeout(LEAD_TIMEOUT_MILLISECONDS),
   });
   const result = await response.json().catch(() => ({}));
-  return response.ok && result.success === true;
+  return response.ok && String(result.success) === "true";
 }

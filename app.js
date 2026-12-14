@@ -1,5 +1,5 @@
 import { computeQuote, PRESETS, LIMITS, defaultDoors } from "./pricing.js";
-import { LEAD_ACCESS_KEY, buildLeadPayload, sendLead } from "./lead.js";
+import { buildLeadPayload, sendLead } from "./lead.js";
 
 const form = document.getElementById("quote-form");
 const areaNumber = document.getElementById("area");
@@ -215,12 +215,7 @@ lockForm.addEventListener("submit", async (event) => {
   event.preventDefault();
   if (!lockForm.reportValidity()) return;
   if (lockForm.elements.botcheck.checked) return;
-  if (!LEAD_ACCESS_KEY) {
-    lockStatus.textContent = "Formularul nu este încă activ. Datele tale nu au fost trimise.";
-    return;
-  }
   const payload = buildLeadPayload({
-    accessKey: LEAD_ACCESS_KEY,
     contact: {
       name: lockForm.elements.name.value.trim(),
       phone: lockForm.elements.phone.value.trim(),
@@ -240,7 +235,7 @@ lockForm.addEventListener("submit", async (event) => {
   lockSubmit.disabled = false;
   if (sent) {
     lockForm.reset();
-    lockStatus.textContent = "Am primit cererea. Te sunăm în cel mult o zi lucrătoare ca să stabilim măsurarea.";
+    lockStatus.textContent = "Am primit cererea ta, mulțumim. Suntem la început și momentan nu putem prelua lucrări noi. Te-am trecut pe lista de așteptare și te sunăm imediat ce putem începe.";
   } else {
     lockStatus.textContent = "Cererea nu a plecat. Verifică internetul și încearcă din nou.";
   }

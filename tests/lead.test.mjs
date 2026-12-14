@@ -7,8 +7,8 @@ const quote = computeQuote({ area: 52, rooms: 2, baths: 1, doors: 4, tier: "stan
 const contact = { name: "Ana", phone: "0700000000", locality: "Titan" };
 
 test("the lead payload carries the contact, the quote and the consent", () => {
-  const payload = buildLeadPayload({ accessKey: "key", contact, quote, consentDate: "2026-12-14" });
-  assert.equal(payload.access_key, "key");
+  const payload = buildLeadPayload({ contact, quote, consentDate: "2026-12-14" });
+  assert.equal(payload._template, "table");
   assert.equal(payload.Nume, "Ana");
   assert.equal(payload.Telefon, "0700000000");
   assert.equal(payload.Localitate, "Titan");
@@ -18,21 +18,21 @@ test("the lead payload carries the contact, the quote and the consent", () => {
   assert.equal(payload.Predare, "8 zile lucrătoare");
   assert.equal(payload["Lucrări"].split("\n").length, quote.lines.length);
   assert.equal(payload["Acord prelucrare date"], "da, 2026-12-14");
-  assert.match(payload.subject, /Ana, Titan, 44\.310 lei/);
+  assert.match(payload._subject, /Ana, Titan, 44\.310 lei/);
 });
 
 test("sendLead posts JSON and reports success only when the service confirms", async () => {
   const calls = [];
   const succeed = async (url, options) => {
     calls.push({ url, options });
-    return { ok: true, json: async () => ({ success: true }) };
+    return { ok: true, json: async () => ({ success: "true" }) };
   };
   assert.equal(await sendLead({ a: 1 }, succeed), true);
   assert.equal(calls[0].url, LEAD_ENDPOINT);
   assert.equal(calls[0].options.method, "POST");
   assert.equal(calls[0].options.body, '{"a":1}');
 
-  const refuse = async () => ({ ok: false, json: async () => ({ success: false }) });
+  const refuse = async () => ({ ok: true, json: async () => ({ success: "false", message: "This form needs Activation." }) });
   assert.equal(await sendLead({ a: 1 }, refuse), false);
 
   const broken = async () => ({ ok: true, json: async () => { throw new Error("not json"); } });
