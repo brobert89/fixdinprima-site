@@ -53,7 +53,6 @@ a { color: inherit; }
 .button-small { min-height: 38px; padding: 0 18px; font-size: 0.9375rem; }
 .button-wide { width: 100%; }
 
-.draft-notice { margin: 0; padding: 8px var(--gutter); background: var(--ink); color: var(--plaster); font-size: 0.8125rem; text-align: center; }
 .site-header {
   position: sticky; top: 0; z-index: 50;
   background: rgba(255, 255, 255, 0.86);
@@ -105,7 +104,6 @@ main > section > * { max-width: var(--content); margin-left: auto; margin-right:
 .hero .button-quiet { background: transparent; color: var(--plaster); border-color: var(--plaster); }
 .hero .hero-receipt dt { color: #c9d1de; }
 .hero .hero-receipt-total dd { color: #ff8479; }
-.hero-credit { margin-top: 28px; font-size: 0.8125rem; color: #c9d1de; }
 @keyframes hero-sweep { 0%, 18% { --sweep: 100%; } 46%, 70% { --sweep: 0%; } 96%, 100% { --sweep: 100%; } }
 
 .pains { background: var(--mist); }
@@ -115,7 +113,7 @@ main > section > * { max-width: var(--content); margin-left: auto; margin-right:
 .pain-heard::after {
   content: ""; position: absolute; left: -4px; right: -4px; top: 55%; height: 2px;
   background: var(--laser); box-shadow: 0 0 8px var(--laser-glow);
-  transform: scaleX(0); transform-origin: left center; transition: transform 4s cubic-bezier(0.65, 0, 0.35, 1);
+  transform: scaleX(0); transform-origin: left center; transition: transform 2s cubic-bezier(0.65, 0, 0.35, 1);
 }
 .pain.is-visible .pain-heard::after { transform: scaleX(1); }
 .pain-fix { font-size: 1.125rem; color: var(--ink-soft); max-width: 46ch; }
@@ -134,7 +132,6 @@ main > section > * { max-width: var(--content); margin-left: auto; margin-right:
 .compare-range { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: ew-resize; touch-action: pan-y; }
 .compare-frame:has(.compare-range:focus-visible) { outline: 3px solid var(--laser); outline-offset: 3px; }
 .compare figcaption { margin-top: 12px; font-weight: 600; }
-.compare-note { margin-top: 28px; font-size: 0.9375rem; color: var(--concrete); }
 
 .package-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; }
 .package { padding: clamp(28px, 4vw, 48px); border: 1px solid var(--line); border-radius: var(--radius-large); display: flex; flex-direction: column; }
