@@ -163,6 +163,8 @@ main > section > * { max-width: var(--content); margin-left: auto; margin-right:
 @media (min-width: 1200px) {
   .control-group legend { width: 150px; margin: 0; padding-top: 10px; }
   .control-body { clear: none; margin-left: 166px; }
+}
+@media (min-width: 1340px) {
   .apartment-fields { grid-template-columns: minmax(0, 1fr) auto auto; }
   .apartment-fields > .field { grid-column: 1; grid-row: 1; }
   .apartment-fields .field-row .field:first-child { grid-column: 2; grid-row: 1; }
