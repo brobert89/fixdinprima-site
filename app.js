@@ -1,4 +1,5 @@
 import { computeQuote, PRESETS, LIMITS, defaultDoors } from "./pricing.js";
+import { LEAD_ACCESS_KEY, buildLeadPayload, sendLead } from "./lead.js";
 
 const form = document.getElementById("quote-form");
 const areaNumber = document.getElementById("area");
@@ -198,6 +199,7 @@ document.querySelectorAll("[data-preset]").forEach((button) => {
 const dialog = document.getElementById("lock-dialog");
 const lockForm = document.getElementById("lock-form");
 const lockStatus = document.getElementById("lock-status");
+const lockSubmit = document.getElementById("lock-submit");
 
 document.getElementById("lock-price").addEventListener("click", () => {
   const quote = computeQuote(readState());
@@ -209,14 +211,44 @@ document.getElementById("lock-price").addEventListener("click", () => {
 
 document.getElementById("lock-cancel").addEventListener("click", () => dialog.close());
 
-lockForm.addEventListener("submit", (event) => {
+lockForm.addEventListener("submit", async (event) => {
   event.preventDefault();
   if (!lockForm.reportValidity()) return;
-  // GDPR: this local demo has no backend. The name, phone and locality are never stored or sent;
-  // the fields are cleared right away (data minimization). A real backend needs consent text and a retention policy first.
-  lockForm.reset();
-  lockStatus.textContent = "Versiune de test: datele nu au fost trimise nicăieri. Formularul va funcționa când legăm site-ul de un server.";
+  if (lockForm.elements.botcheck.checked) return;
+  if (!LEAD_ACCESS_KEY) {
+    lockStatus.textContent = "Formularul nu este încă activ. Datele tale nu au fost trimise.";
+    return;
+  }
+  const payload = buildLeadPayload({
+    accessKey: LEAD_ACCESS_KEY,
+    contact: {
+      name: lockForm.elements.name.value.trim(),
+      phone: lockForm.elements.phone.value.trim(),
+      locality: lockForm.elements.locality.value.trim(),
+    },
+    quote: computeQuote(readState()),
+    consentDate: new Date().toISOString().slice(0, 10),
+  });
+  lockSubmit.disabled = true;
+  lockStatus.textContent = "Se trimite…";
+  let sent = false;
+  try {
+    sent = await sendLead(payload);
+  } catch {
+    sent = false;
+  }
+  lockSubmit.disabled = false;
+  if (sent) {
+    lockForm.reset();
+    lockStatus.textContent = "Am primit cererea. Te sunăm în cel mult o zi lucrătoare ca să stabilim măsurarea.";
+  } else {
+    lockStatus.textContent = "Cererea nu a plecat. Verifică internetul și încearcă din nou.";
+  }
 });
+
+if (window.matchMedia("(max-width: 700px)").matches) {
+  document.querySelector(".receipt-breakdown").removeAttribute("open");
+}
 
 const mobileTotal = document.getElementById("mobile-total");
 if ("IntersectionObserver" in window) {
