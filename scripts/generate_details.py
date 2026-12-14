@@ -15,6 +15,10 @@ DETAILS = [
     {"name": "detaliu-faianta", "aspect": "4:3", "prompt": "Close-up of gloved hands setting a large light grey wall tile in a shower corner, tile spacers visible, a spirit level resting on the tile."},
     {"name": "detaliu-vopsea", "aspect": "4:3", "prompt": "Close-up of a paint roller on an extension pole applying white paint to a smooth wall, masking tape along the ceiling edge."},
     {"name": "detaliu-pardoseala", "aspect": "4:3", "prompt": "Close-up of gloved hands clicking a light oak SPC vinyl plank into place on the floor, a rubber mallet beside it, white skirting board in the background."},
+    {"name": "detaliu-protectii", "aspect": "4:3", "prompt": "An empty room at the start of a renovation: the floor fully covered with protective cardboard sheets taped at the seams, an old brown interior door taken off its hinges leaning against the wall, tidy rubble bags by the doorway."},
+    {"name": "detaliu-sanitare", "aspect": "4:3", "prompt": "Close-up of gloved hands tightening a chrome tap on a new small white washbasin in a freshly tiled light grey bathroom, a new white toilet in the background."},
+    {"name": "detaliu-retus", "aspect": "4:3", "prompt": "Close-up of a gloved hand with a small angled brush touching up white paint along the edge of a white door frame, the smooth finished white wall beside it, a paint tray on the protected floor."},
+    {"name": "detaliu-usa", "aspect": "4:3", "prompt": "A brand new plain white interior door with a brushed steel handle, just installed in a clean empty renovated room with light oak floor, a gloved hand holding a set of keys in the foreground."},
 ]
 
 

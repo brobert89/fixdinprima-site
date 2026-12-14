@@ -324,14 +324,13 @@ main > section > * { max-width: var(--content); margin-left: auto; margin-right:
 
 .timeline { background: var(--mist); }
 .day-list { list-style: none; margin-top: 0; margin-bottom: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 36px 24px; }
-.day-list li { padding-top: 18px; border-top: 2px solid var(--ink); }
-.day-list li:last-child { border-top-color: var(--laser); }
+.day-text { margin-top: 18px; padding-top: 16px; border-top: 2px solid var(--ink); }
+.day-list li:last-child .day-text { border-top-color: var(--laser); }
 .day-number { display: block; font-size: 0.875rem; font-weight: 700; color: var(--concrete); margin-bottom: 10px; font-variant-numeric: tabular-nums; }
 .day-list li:last-child .day-number { color: var(--laser); }
 .day-list h3 { font-size: 1.25rem; letter-spacing: -0.02em; }
 .day-list p { margin-top: 8px; font-size: 0.9375rem; color: var(--ink-soft); }
-.detail-strip { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; margin-bottom: 48px; }
-.detail-strip img, .people-photo { display: block; width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; border-radius: var(--radius-large); }
+.day-photo, .people-photo { display: block; width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; border-radius: var(--radius-large); }
 .people-layout { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr); gap: clamp(32px, 5vw, 72px); align-items: center; }
 .timeline-note { margin-top: 40px; color: var(--ink-soft); }
 
@@ -373,7 +372,9 @@ main > section > * { max-width: var(--content); margin-left: auto; margin-right:
   .nav-links li:last-child a { border-bottom: 0; }
   .pain-list.is-collapsed .pain:nth-child(n+5) { display: none; }
   .day-list { grid-template-columns: 1fr; gap: 24px; }
-  .detail-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin-bottom: 32px; }
+  .day-list li { display: grid; grid-template-columns: 104px minmax(0, 1fr); gap: 16px; align-items: start; }
+  .day-photo { aspect-ratio: 1; border-radius: var(--radius-small); }
+  .day-text { margin-top: 0; padding-top: 12px; }
   .people-layout { grid-template-columns: 1fr; }
   .package-compare { font-size: 0.9375rem; }
   .package-compare th, .package-compare td { padding: 12px 6px; }
